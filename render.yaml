@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mazishark-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r deploy_render/requirements.txt
+    startCommand: uvicorn deploy_render.backend_app.main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: MAZI_DATA_PATH
+        value: data/habitat_index_H.nc
+
